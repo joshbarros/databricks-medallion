@@ -30,5 +30,18 @@ Import [`notebook/medallion.py`](notebook/medallion.py) into the Databricks work
 (Workspace → Import → File) and **Run all**. It prints:
 `BRONZE_ROWS`, `SILVER_ROWS`, `TIME_TRAVEL_ before/after/v0`, `HISTORY_VERSIONS`, `ML_RMSE`.
 
+## Evidence (captured live — Free Edition serverless)
+Executed via the Databricks SQL Statements API against the **Serverless Starter Warehouse**:
+
+| Check | Result |
+| --- | --- |
+| Bronze rows | **125** (120 + 5 intentional duplicates) |
+| Silver rows | **120** (deduped to latest per repo) |
+| MERGE (upsert) | **120** rows |
+| Time Travel | before `1577` · `VERSION AS OF 1` = `1577` · current `2577` |
+| DESCRIBE HISTORY | **3** versions |
+| OPTIMIZE ... ZORDER | **SUCCEEDED** |
+| Top languages (gold) | Go 19 · HCL 18 · Java 15 · Rust 14 · Python 12 |
+
 ## Architecture
 See [`ARCHITECTURE.md`](ARCHITECTURE.md) (Mermaid).
